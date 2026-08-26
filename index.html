@@ -24,7 +24,7 @@ const ME = {
 
   // หนึ่งประโยคว่าคุณสนใจสร้างอะไร เขียนให้เจาะจง อย่าเขียนกว้าง ๆ
   // ไม่ดี: "รักการเขียนโปรแกรม"   ดี: "อยากทำระบบรดน้ำต้นไม้ที่ดูพยากรณ์อากาศก่อนรดน้ำ"
-  tagline: "Build. Break. Debug. Repeat.",
+  tagline: "IoT & Embedded Systems Development",
 
   // แนะนำตัว 2-3 บรรทัด ว่ามาจากไหน สนใจอะไร กำลังจะไปทางไหน
   about: "ผมสนใจการสร้างและทำความเข้าใจระบบตั้งแต่ Hardware → Embedded → Network → Software และชอบเรียนรู้จากการลงมือทำจริง ทดลอง แก้ปัญหา และ Debug",
@@ -39,8 +39,48 @@ const ME = {
   // ผลงาน ปี 1 เทอมแรกยังไม่มีก็ไม่เป็นไร ปล่อยว่างไว้ได้ หน้าเว็บจะขึ้นข้อความให้เอง
   // เมื่อมีงานแล้วค่อยเพิ่มทีละชิ้น เช่น
   // { title: "เครื่องวัดอุณหภูมิห้อง", desc: "ใช้ Arduino กับเซนเซอร์ DHT11", url: "" },
-  works: [],
-
+  works: [
+  {
+    title: "📁 Auto File Transfer",
+    desc: "โปรแกรม Python สำหรับย้ายและคัดลอกไฟล์อัตโนมัติ โดยกำหนดอายุไฟล์ รอบการทำงาน เวลา และพื้นที่ว่างในไดรฟ์",
+    url: ""
+  },
+  {
+    title: "🖨️ Printer Toner Monitoring",
+    desc: "ระบบติดตามระดับ Toner ของ Printer ผ่าน Web/API และนำข้อมูลมาแสดงผลเป็น Dashboard",
+    url: ""
+  },
+  {
+    title: "🤖 ESP32 IoT Monitoring",
+    desc: "ทดลองสร้างระบบ IoT ด้วย ESP32 และ Sensor สำหรับตรวจวัดข้อมูลและส่งข้อมูลไปยังระบบ Monitoring",
+    url: ""
+  },
+  {
+    title: "⛽ Gas Detection System",
+    desc: "ระบบตรวจจับก๊าซด้วย ESP32 และ MQ-2 พร้อมแนวคิดการแจ้งเตือนเมื่อค่าก๊าซเกินกำหนด",
+    url: ""
+  },
+  {
+    title: "🌡️ Temperature Monitoring",
+    desc: "ระบบวัดอุณหภูมิและความชื้นด้วย ESP32 และ DHT22 พร้อมแสดงผลผ่านอุปกรณ์และระบบ IoT",
+    url: ""
+  },
+  {
+    title: "🌐 Network Design",
+    desc: "ออกแบบระบบเครือข่ายสำหรับอาคารหลายชั้น โดยคำนวณจำนวนอุปกรณ์และโครงสร้าง Network Infrastructure",
+    url: ""
+  },
+  {
+    title: "💻 Computer Lab Upgrade",
+    desc: "ปรับปรุงเครื่องคอมพิวเตอร์ในห้องปฏิบัติการ โดยวางแผนการเปลี่ยน Storage จาก HDD เป็น SSD",
+    url: ""
+  },
+  {
+    title: "🛡️ CyberSecurity Training",
+    desc: "จัดทำเนื้อหา Security Awareness เกี่ยวกับ Phishing, Social Engineering และแนวทางการใช้งานระบบอย่างปลอดภัย",
+    url: ""
+  }
+],
   // ช่องทางติดต่อ ใช้ลิงก์สาธารณะเท่านั้น อย่าใส่เบอร์โทรหรืออีเมลส่วนตัว
   links: [
     { label: "GitHub", url: "https://github.com/saiaimongaopuenmajo" },
