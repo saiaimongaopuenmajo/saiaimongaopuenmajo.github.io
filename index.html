@@ -1,51 +1,820 @@
-<div align="center">
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="saiaimongaopuenmajo - Computer Engineering Student, IT Support, DX, IoT, Networking and CyberSecurity">
+  <title>saiaimongaopuenmajo | Computer Engineering</title>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:58A6FF&height=180&section=header&text=saiaimongaopuenmajo&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=35" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-soft: #0d131d;
+      --card: rgba(16, 24, 36, .72);
+      --line: rgba(120, 170, 220, .16);
+      --text: #edf4ff;
+      --muted: #94a3b8;
+      --blue: #58a6ff;
+      --cyan: #6ee7f9;
+      --green: #7ee787;
+      --shadow: 0 20px 70px rgba(0,0,0,.35);
+    }
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=700&lines=Computer+Engineering+Student;IT+Support+%7C+DX;IoT+%7C+Embedded+Systems;Networking+%7C+CyberSecurity;Python+Automation;Hardware+%E2%86%92+Software" />
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-<br>
+    html { scroll-behavior: smooth; }
 
-### `ใส่ไอ้โม่งเอาปืนมาจ่อ` 🔫
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(88,166,255,.10), transparent 28%),
+        radial-gradient(circle at 85% 30%, rgba(110,231,249,.06), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github)](https://github.com/saiaimongaopuenmajo)
-[![Computer Engineering](https://img.shields.io/badge/Computer%20Engineering-58A6FF?style=flat-square)](#)
-[![Thailand](https://img.shields.io/badge/Thailand-🇹🇭-red?style=flat-square)](#)
+    a { color: inherit; text-decoration: none; }
 
-</div>
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .25;
+      background-image:
+        linear-gradient(rgba(88,166,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(88,166,255,.06) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
 
----
+    .glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(88,166,255,.08);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: -1;
+      animation: float 8s ease-in-out infinite;
+    }
 
-## 👋 เกี่ยวกับผม
+    .glow.one { top: -160px; left: -120px; }
+    .glow.two { right: -160px; top: 35%; animation-delay: -3s; }
 
-ผมคือ **saiaimongaopuenmajo**  
-หรือ **ใส่ไอ้โม่งเอาปืนมาจ่อ** 🔫
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(25px, 30px); }
+    }
 
-นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 2 จาก  
-**มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน**
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(7,11,18,.72);
+      border-bottom: 1px solid var(--line);
+    }
 
-ผมสนใจการทำงานของระบบคอมพิวเตอร์ตั้งแต่ระดับ **Hardware → Software** และชอบเรียนรู้ด้วยการลงมือทำจริง ทดลอง แก้ปัญหา และ Debug
+    .nav-inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-สิ่งที่สนใจเป็นหลักคือ
+    .logo {
+      font-family: "Fira Code", monospace;
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
 
-- 💻 Programming & Automation
-- 🌐 Networking
-- 🛡️ CyberSecurity
-- 🤖 IoT & Embedded Systems
-- 🔌 Electronics & Digital Logic
-- 🏢 IT Support & Digital Transformation
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
 
-```text
-Hardware
-   ↓
-Electronics
-   ↓
-Embedded Systems
-   ↓
-Operating System
-   ↓
-Networking
-   ↓
-Software
-   ↓
-Automation
+    .nav-links a {
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: 100vh;
+      max-width: 1100px;
+      margin: auto;
+      padding: 150px 24px 90px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .terminal {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(88,166,255,.25);
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(88,166,255,.06);
+      font-family: "Fira Code", monospace;
+      font-size: .85rem;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.4rem);
+      line-height: .95;
+      letter-spacing: -4px;
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, #fff 20%, #a8d3ff 55%, #58a6ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: reveal .9s ease both;
+    }
+
+    .typing {
+      min-height: 34px;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--muted);
+      font-family: "Fira Code", monospace;
+      margin-bottom: 12px;
+    }
+
+    .typing::after {
+      content: "|";
+      color: var(--blue);
+      animation: blink .7s infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .tagline {
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    .tagline span { color: var(--blue); }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      color: var(--text);
+      transition: .25s ease;
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      color: #06101c;
+      border-color: var(--blue);
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(88,166,255,.18);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 90px 24px;
+      scroll-margin-top: 70px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 { font-size: 2rem; }
+
+    .section-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .section-title small {
+      font-family: monospace;
+      color: var(--blue);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card p { color: var(--muted); }
+
+    .terminal-box {
+      font-family: "Fira Code", monospace;
+      font-size: .9rem;
+      color: #b8c7d9;
+    }
+
+    .terminal-box .green { color: var(--green); }
+    .terminal-box .blue { color: var(--blue); }
+
+    .interests {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .interest {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.02);
+      transition: .25s;
+    }
+
+    .interest:hover {
+      transform: translateY(-4px);
+      border-color: rgba(88,166,255,.4);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skill h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .skill p { color: var(--muted); font-size: .9rem; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: #c9d8ea;
+      font-size: .78rem;
+      background: rgba(255,255,255,.025);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      position: relative;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .project::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      transition: .5s;
+    }
+
+    .project:hover::before { left: 100%; }
+    .project:hover { transform: translateY(-6px); }
+
+    .project-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .project h3 { margin-bottom: 7px; }
+    .project p { color: var(--muted); font-size: .9rem; }
+
+    .github-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .github-grid img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .focus {
+      display: grid;
+      gap: 13px;
+    }
+
+    .focus-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .bar {
+      height: 8px;
+      background: #182231;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      border-radius: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 70px 24px 45px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    footer strong { color: var(--blue); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .about, .skills, .projects, .github-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 { letter-spacing: -2px; }
+    }
+
+    @media (max-width: 520px) {
+      .hero { padding-top: 120px; }
+      .focus-row { grid-template-columns: 1fr; gap: 7px; }
+      section { padding: 65px 18px; }
+      .card { padding: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="logo" href="#home">~/saiaimongaopuenmajo</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <header class="hero" id="home">
+      <div>
+        <div class="terminal">> whoami</div>
+
+        <h1>saiaimongaopuenmajo</h1>
+
+        <div class="typing" id="typing"></div>
+
+        <p class="tagline">
+          <span>ใส่ไอ้โม่งเอาปืนมาจ่อ</span> 🔫
+          · Computer Engineering Student
+        </p>
+
+        <div class="buttons">
+          <a class="btn primary" href="https://github.com/saiaimongaopuenmajo" target="_blank">GitHub</a>
+          <a class="btn" href="#projects">ดูโปรเจกต์</a>
+          <a class="btn" href="#about">เกี่ยวกับผม</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="reveal">
+      <div class="section-title">
+        <small>01</small>
+        <h2>เกี่ยวกับผม</h2>
+      </div>
+
+      <div class="about">
+        <div class="card">
+          <p>
+            สวัสดีครับ ผม <strong>saiaimongaopuenmajo</strong>
+            นักศึกษาวิศวกรรมคอมพิวเตอร์ ชั้นปีที่ 2 จาก
+            <strong>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน</strong>
+          </p>
+
+          <br>
+
+          <p>
+            ผมสนใจการสร้างและทำความเข้าใจระบบตั้งแต่
+            <strong>Hardware → Embedded → Network → Software</strong>
+            และชอบเรียนรู้จากการลงมือทำจริง ทดลอง แก้ปัญหา และ Debug
+          </p>
+
+          <div class="interests">
+            <div class="interest">💻 Programming</div>
+            <div class="interest">🌐 Networking</div>
+            <div class="interest">🛡️ CyberSecurity</div>
+            <div class="interest">🤖 IoT / Embedded</div>
+            <div class="interest">🏢 IT Support / DX</div>
+            <div class="interest">⚙️ Automation</div>
+          </div>
+        </div>
+
+        <div class="card terminal-box">
+          <p class="green">$ cat about_me.txt</p>
+          <br>
+          <p><span class="blue">Student</span> :: Computer Engineering</p>
+          <p><span class="blue">Focus</span> :: IT / Network / IoT</p>
+          <p><span class="blue">Learning</span> :: C / Python / CCNA</p>
+          <p><span class="blue">Mindset</span> :: Build & Debug</p>
+          <br>
+          <p class="green">$ echo "keep building"</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="section-title">
+        <small>02</small>
+        <h2>Skills & Interests</h2>
+      </div>
+
+      <div class="skills">
+
+        <div class="card skill">
+          <h3>💻 Programming</h3>
+          <p>พัฒนาโปรแกรมและเครื่องมือสำหรับแก้ปัญหา</p>
+          <div class="chips">
+            <span class="chip">C</span>
+            <span class="chip">Python</span>
+            <span class="chip">Algorithms</span>
+            <span class="chip">Automation</span>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <h3>🌐 Networking</h3>
+          <p>สนใจ Network Fundamentals และ Infrastructure</p>
+          <div class="chips">
+            <span class="chip">TCP/IP</span>
+            <span class="chip">IPv4</span>
+            <span class="chip">Subnetting</span>
+            <span class="chip">Switching</span>
+            <span class="chip">CCNA</span>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <h3>🤖 IoT & Embedded</h3>
+          <p>เชื่อมต่อ Hardware, Software และ Network</p>
+          <div class="chips">
+            <span class="chip">ESP32</span>
+            <span class="chip">Arduino</span>
+            <span class="chip">Blynk</span>
+            <span class="chip">DHT22</span>
+            <span class="chip">MQ-2</span>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <h3>🛡️ CyberSecurity</h3>
+          <p>สนใจ Security Fundamentals และ Awareness</p>
+          <div class="chips">
+            <span class="chip">Phishing</span>
+            <span class="chip">Network Security</span>
+            <span class="chip">Social Engineering</span>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <h3>🏢 IT Support & DX</h3>
+          <p>ประสบการณ์ด้าน IT Support และ Digital Transformation</p>
+          <div class="chips">
+            <span class="chip">Microsoft 365</span>
+            <span class="chip">SharePoint</span>
+            <span class="chip">Power Apps</span>
+            <span class="chip">Power Automate</span>
+            <span class="chip">Power BI</span>
+          </div>
+        </div>
+
+        <div class="card skill">
+          <h3>🔌 Electronics</h3>
+          <p>พื้นฐานวงจรและ Digital Logic</p>
+          <div class="chips">
+            <span class="chip">Circuit Analysis</span>
+            <span class="chip">Ohm's Law</span>
+            <span class="chip">Boolean Algebra</span>
+            <span class="chip">K-Map</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="section-title">
+        <small>03</small>
+        <h2>Projects</h2>
+      </div>
+
+      <div class="projects">
+
+        <article class="card project">
+          <div class="project-icon">📁</div>
+          <h3>Auto File Transfer</h3>
+          <p>
+            โปรแกรม Python สำหรับย้ายและ Copy ไฟล์อัตโนมัติ
+            ตามเงื่อนไข อายุไฟล์ และ Schedule
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">Tkinter</span>
+            <span class="chip">Automation</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <div class="project-icon">🖨️</div>
+          <h3>Printer Toner Monitoring</h3>
+          <p>
+            ระบบติดตามระดับ Toner ผ่าน Web/API
+            และนำข้อมูลมาแสดงผลเป็น Dashboard
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">API</span>
+            <span class="chip">Streamlit</span>
+            <span class="chip">Power BI</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <div class="project-icon">🤖</div>
+          <h3>ESP32 IoT Projects</h3>
+          <p>
+            ทดลองสร้างระบบ Sensor Monitoring และ Hardware Control
+            ด้วย ESP32
+          </p>
+          <div class="chips">
+            <span class="chip">ESP32</span>
+            <span class="chip">DHT22</span>
+            <span class="chip">MQ-2</span>
+            <span class="chip">Blynk</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <div class="project-icon">🛡️</div>
+          <h3>CyberSecurity Training</h3>
+          <p>
+            เนื้อหา Security Awareness สำหรับพนักงานและนักศึกษาฝึกงาน
+            เช่น Phishing และ Social Engineering
+          </p>
+          <div class="chips">
+            <span class="chip">CyberSecurity</span>
+            <span class="chip">Awareness</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-title">
+        <small>04</small>
+        <h2>IT Support & DX</h2>
+      </div>
+
+      <div class="card">
+        <p>
+          มีประสบการณ์และความสนใจในการทำงานด้าน IT Support และ
+          Digital Transformation ภายในองค์กร
+        </p>
+
+        <div class="chips">
+          <span class="chip">Microsoft 365</span>
+          <span class="chip">SharePoint</span>
+          <span class="chip">Power Apps</span>
+          <span class="chip">Power Automate</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">SCCM</span>
+          <span class="chip">Software Center</span>
+          <span class="chip">TeamViewer</span>
+          <span class="chip">D365</span>
+          <span class="chip">QAD</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-title">
+        <small>05</small>
+        <h2>Current Focus</h2>
+      </div>
+
+      <div class="card focus">
+
+        <div class="focus-row">
+          <strong>💻 C / Python</strong>
+          <div class="bar"><span style="width:78%"></span></div>
+        </div>
+
+        <div class="focus-row">
+          <strong>🌐 Networking</strong>
+          <div class="bar"><span style="width:70%"></span></div>
+        </div>
+
+        <div class="focus-row">
+          <strong>🛡️ CyberSecurity</strong>
+          <div class="bar"><span style="width:62%"></span></div>
+        </div>
+
+        <div class="focus-row">
+          <strong>🤖 IoT / Embedded</strong>
+          <div class="bar"><span style="width:65%"></span></div>
+        </div>
+
+        <div class="focus-row">
+          <strong>🔌 Electronics</strong>
+          <div class="bar"><span style="width:58%"></span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="github" class="reveal">
+      <div class="section-title">
+        <small>06</small>
+        <h2>GitHub</h2>
+      </div>
+
+      <div class="github-grid">
+        <div class="card">
+          <img
+            src="https://github-readme-stats.vercel.app/api?username=saiaimongaopuenmajo&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github"
+            alt="GitHub Stats">
+        </div>
+
+        <div class="card">
+          <img
+            src="https://github-readme-stats.vercel.app/api/top-langs/?username=saiaimongaopuenmajo&layout=compact&theme=tokyonight&hide_border=true"
+            alt="Top Languages">
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <img
+            src="https://streak-stats.demolab.com?user=saiaimongaopuenmajo&theme=tokyonight&hide_border=true"
+            alt="GitHub Streak">
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="section-title">
+        <small>07</small>
+        <h2>Learning Mindset</h2>
+      </div>
+
+      <div class="card terminal-box">
+        <p class="green">Learn</p>
+        <p>↓</p>
+        <p>Try</p>
+        <p>↓</p>
+        <p>Break</p>
+        <p>↓</p>
+        <p>Debug</p>
+        <p>↓</p>
+        <p>Understand</p>
+        <p>↓</p>
+        <p class="blue">Build Better</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>saiaimongaopuenmajo</strong></p>
+    <p>Computer Engineering · IT Support · DX · IoT · Networking</p>
+    <br>
+    <a class="btn" href="https://github.com/saiaimongaopuenmajo" target="_blank">
+      GitHub ↗
+    </a>
+    <br><br>
+    <small>© 2026 · Built with HTML, CSS & JavaScript</small>
+  </footer>
+
+  <script>
+    const phrases = [
+      "Computer Engineering Student",
+      "IT Support • Digital Transformation",
+      "IoT • Embedded Systems",
+      "Networking • CyberSecurity",
+      "Python Automation",
+      "Hardware → Software"
+    ];
+
+    const typing = document.getElementById("typing");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeEffect() {
+      const current = phrases[phraseIndex];
+
+      typing.textContent = deleting
+        ? current.substring(0, charIndex--)
+        : current.substring(0, charIndex++);
+
+      let speed = deleting ? 45 : 75;
+
+      if (!deleting && charIndex > current.length) {
+        deleting = true;
+        speed = 1500;
+      }
+
+      if (deleting && charIndex < 0) {
+        deleting = false;
+        charIndex = 0;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+
+    typeEffect();
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
